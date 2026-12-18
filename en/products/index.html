@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product list (Open Food Facts) – Bissl</title>
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://bissl.patricksingh.de/en/products/">
+<style>
+:root { color-scheme: light dark; --bg: #f4f7f5; --fg: #17201a; --muted: #5b6b60; --green: #1f6b39; --card: #fff; }
+@media (prefers-color-scheme: dark) { :root { --bg: #141815; --fg: #e8ede9; --muted: #a9b3ac; --green: #6fcf97; --card: #1b211d; } }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.55 system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--fg); }
+header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+header { display: flex; align-items: center; gap: .6rem; padding-top: 1.5rem; }
+header a.brand { display: flex; align-items: center; gap: .5rem; color: var(--green); font-weight: 700; font-size: 1.4rem; text-decoration: none; }
+header .lang { margin-left: auto; }
+main { background: var(--card); border-radius: 16px; padding: 1.5rem 1.5rem 1rem; margin-top: 1.25rem; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .75rem; }
+h2 { font-size: 1.15rem; margin: 1.5rem 0 .4rem; }
+a { color: var(--green); }
+.muted, .text-muted, .text-small { color: var(--muted); }
+ul { padding-left: 1.2rem; } li { margin: .35rem 0; }
+.download { display: inline-block; background: var(--green); color: var(--bg); padding: .6rem 1rem; border-radius: 10px; text-decoration: none; font-weight: 600; }
+footer { padding: 1.25rem; font-size: .9rem; color: var(--muted); }
+footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../../en/"><img src="../../favicon.svg" width="28" height="28" alt="">Bissl</a>
+  <a class="lang" href="../../products/" hreflang="de">Deutsch</a>
+</header>
+<main>
+<h1>Product list (Open Food Facts)</h1>
+<p>The app contains an extract of the <a href="https://world.openfoodfacts.org">Open Food Facts</a> database: products sold in Germany, Austria and Switzerland that have calorie values. Like the original, this extract is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>; individual contents under the <a href="https://opendatacommons.org/licenses/dbcl/1-0/">Database Contents License</a>.</p>
+<p><a class="download" href="../../products/products.tsv.gz" download>Download (products.tsv.gz)</a></p>
+<p class="muted">Format: gzip-compressed, tab-separated text, one product per line. Columns: barcode, name, brand, then per 100 g: kcal, protein, carbs, fat, fiber, sugar, sodium, saturated fat; serving size in g; number of scans at Open Food Facts.</p>
+<p class="muted">Changes compared with Open Food Facts: only the countries and columns named, values rounded to one decimal, products without a name or calories left out.</p>
+</main>
+<footer>
+  <a href="../../en/imprint/">Imprint</a> · <a href="../../en/privacy/">Privacy</a> ·
+  <a href="../../en/terms/">Terms</a> · <a href="../../en/products/">Product list</a>
+   · <a href="mailto:mail@patricksingh.de">mail@patricksingh.de</a>
+</footer>
+</body>
+</html>
