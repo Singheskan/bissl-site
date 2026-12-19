@@ -7,44 +7,132 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://bissl.drifterduck.de/en/">
 <style>
-:root { color-scheme: light dark; --bg: #f4f7f5; --fg: #17201a; --muted: #5b6b60; --green: #1f6b39; --card: #fff; }
-@media (prefers-color-scheme: dark) { :root { --bg: #141815; --fg: #e8ede9; --muted: #a9b3ac; --green: #6fcf97; --card: #1b211d; } }
+:root { --paper: #f3eee4; --paper-deep: #e8e0d1; --ink: #1d1b18; --ink-soft: #57524a; --orange: #e2572c; --olive: #5b6b3a; --line: #cfc5b3; --radius: 14px;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace; --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+@media (prefers-color-scheme: dark) { :root { --paper: #1b1a17; --paper-deep: #24221e; --ink: #f1ebe0; --ink-soft: #b4ab9c; --line: #3a362f; } }
 * { box-sizing: border-box; }
-body { margin: 0; font: 17px/1.55 system-ui, -apple-system, Roboto, sans-serif; background: var(--bg); color: var(--fg); }
-header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
-header { display: flex; align-items: center; gap: .6rem; padding-top: 1.5rem; }
-header a.brand { display: flex; align-items: center; gap: .5rem; color: var(--green); font-weight: 700; font-size: 1.4rem; text-decoration: none; }
-header .lang { margin-left: auto; }
-main { background: var(--card); border-radius: 16px; padding: 1.5rem 1.5rem 1rem; margin-top: 1.25rem; }
-h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 .75rem; }
-h2 { font-size: 1.15rem; margin: 1.5rem 0 .4rem; }
-a { color: var(--green); }
-.muted, .text-muted, .text-small { color: var(--muted); }
-ul { padding-left: 1.2rem; } li { margin: .35rem 0; }
-.shots { display: flex; gap: .75rem; overflow-x: auto; padding: .5rem 0 1rem; scroll-snap-type: x mandatory; }
-.shots img { width: 180px; height: auto; border-radius: 14px; flex: none; scroll-snap-align: start; border: 1px solid rgba(127,127,127,.25); }
-.download { display: inline-block; background: var(--green); color: var(--bg); padding: .6rem 1rem; border-radius: 10px; text-decoration: none; font-weight: 600; }
-footer { padding: 1.25rem; font-size: .9rem; color: var(--muted); }
-footer a { color: var(--muted); }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 1.5px) 0 0 / 22px 22px, var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); }
+a { color: inherit; }
+.masthead, main, .footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+.masthead { display: flex; align-items: center; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; }
+.wordmark { display: inline-flex; align-items: center; gap: 10px; font: 700 1.15rem/1 var(--mono); letter-spacing: -0.02em; text-decoration: none; }
+.wordmark img { border-radius: 6px; }
+nav { display: flex; gap: 22px; font: 500 0.95rem var(--mono); }
+nav a { text-decoration: none; color: var(--ink-soft); }
+nav a:hover { color: var(--orange); }
+.hero { display: grid; grid-template-columns: 1fr 240px; gap: 40px; align-items: center; padding: 32px 0 64px; }
+.eyebrow { font: 600 0.8rem var(--mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--olive); margin: 0 0 14px; }
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 20px; }
+.lede { font-size: 1.15rem; color: var(--ink-soft); margin: 0 0 22px; }
+.status { display: inline-block; margin: 0; font: 600 0.8rem var(--mono); padding: 4px 10px; border-radius: 6px; border: 1px dashed currentColor; color: var(--olive); }
+.rack { display: grid; gap: 28px; padding-bottom: 64px; }
+.tool { position: relative; display: grid; grid-template-columns: 1fr 200px; gap: 28px; align-items: start; background: var(--paper-deep); border: 1px solid var(--line); border-radius: var(--radius); padding: 44px 32px 32px; box-shadow: 0 1px 0 var(--line), 0 18px 30px -24px rgba(0, 0, 0, 0.35); }
+.tool-small { grid-template-columns: 1fr; }
+.tool-tag { position: absolute; top: -14px; left: 28px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 8px; background: var(--orange); color: #fff; font: 600 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.1em; border-radius: 999px; }
+.hole { width: 10px; height: 10px; border-radius: 50%; background: var(--paper-deep); }
+.tool h2 { font-size: 1.9rem; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 18px; }
+.facts { margin: 0; padding: 0; list-style: none; }
+.facts li { position: relative; padding-left: 22px; margin-bottom: 8px; }
+.facts li::before { content: ""; position: absolute; left: 2px; top: 0.7em; width: 9px; height: 2px; background: var(--orange); }
+.shot { width: 100%; height: auto; border-radius: 18px; border: 6px solid var(--ink); background: var(--ink); transform: rotate(2deg); }
+.tool:nth-child(even) .shot { transform: rotate(-2deg); }
+.support { max-width: 720px; padding: 0 0 56px; }
+.support h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin: 0 0 10px; }
+.support p { color: var(--ink-soft); margin: 0 0 20px; }
+.button { display: inline-block; padding: 12px 22px; background: var(--ink); color: var(--paper); font: 600 0.95rem var(--mono); text-decoration: none; border-radius: 10px; transition: transform 0.15s ease, background 0.15s ease; }
+.button:hover { background: var(--orange); color: #fff; transform: translateY(-2px); }
+.footer { display: flex; flex-wrap: wrap; gap: 10px 22px; padding-top: 24px; padding-bottom: 40px; border-top: 1px solid var(--line); font: 0.85rem var(--mono); color: var(--ink-soft); }
+.legal-page { max-width: 720px; padding-bottom: 56px; }
+.legal-page h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.legal-page h2 { font-size: 1.25rem; margin: 32px 0 8px; }
+.legal-page p, .legal-page li, .legal-page address { color: var(--ink-soft); font-style: normal; }
+.legal-page a { color: var(--ink); }
+.text-small { font-size: 0.9rem; }
+@media (max-width: 720px) {
+  .hero, .tool { grid-template-columns: 1fr; }
+  .tool { padding: 40px 22px 24px; }
+  .hero .shot, .tool .shot { max-width: 220px; justify-self: center; }
+  .masthead { flex-wrap: wrap; row-gap: 12px; padding-top: 20px; padding-bottom: 20px; }
+  nav { gap: 16px; font-size: 0.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
 </style>
 </head>
 <body>
-<header>
-  <a class="brand" href="../en/"><img src="../favicon.svg" width="28" height="28" alt="">Bissl</a>
-  <a class="lang" href="../" hreflang="de">Deutsch</a>
+<header class="masthead">
+  <a class="wordmark" href="../en/"><img src="../favicon.svg" width="26" height="26" alt="">Bissl</a>
+  <nav>
+    <a href="../en/#features">Features</a>
+    <a href="https://ko-fi.com/drifterduck">Support</a>
+    <a href="../" hreflang="de">Deutsch</a>
+  </nav>
 </header>
 <main>
-<h1>Bissl – Calorie Counter</h1>
-<p>Log food and workouts as quickly and easily as possible.</p>
-<div class="shots"><img src="../screenshots/en/1-today.png" alt="" loading="lazy" width="180" height="320"><img src="../screenshots/en/2-typed-meal.png" alt="" loading="lazy" width="180" height="320"><img src="../screenshots/en/3-training.png" alt="" loading="lazy" width="180" height="320"><img src="../screenshots/en/4-muscle-load.png" alt="" loading="lazy" width="180" height="320"><img src="../screenshots/en/5-progress.png" alt="" loading="lazy" width="180" height="320"></div>
-<ul><li>One tap per food, or a whole meal as a sentence: "oats with a banana"</li><li>Barcode scanner</li><li>Workouts like a note: "bench press 60 kg 3x8"</li><li>Load tracking per muscle group</li><li>Reliable nutrition values for basic foods</li><li>A daily budget that adapts to your weight trend</li><li>Your own foods and recipes, fully configurable</li><li>Configurable reminders for supplements like creatine</li><li>Free, no ads, no account</li><li>Data stays on the phone; export and import as a file</li></ul>
-<p class="muted">Coming soon to Google Play.</p>
+  <section class="hero">
+    <div>
+      <p class="eyebrow">Calorie counter · workout log</p>
+      <h1>Log food and workouts as fast as possible.</h1>
+      <p class="lede">Free, no ads, no account. Your data stays on your phone.</p>
+      <p class="status">Android · closed test, Google Play soon</p>
+    </div>
+    <img class="shot" src="../screenshots/en/1-today.png" alt="" loading="lazy" width="1082" height="1922">
+  </section>
+  <section id="features" class="rack">
+  <article class="tool">
+    <div class="tool-tag"><span class="hole" aria-hidden="true"></span>Food</div>
+    <div>
+      <h2>Log food</h2>
+      <ul class="facts"><li>Text or voice – a whole meal as a sentence: "200 g oats, a banana and 2 eggs"</li><li>Barcode scanner – find products in seconds</li><li>Eat again – what you ate on recent days, back with a single tap</li><li>Your own foods and recipes, fully configurable</li><li>Calories, protein, carbs, fat, fiber and sugar per day</li></ul>
+    </div>
+    <img class="shot" src="../screenshots/en/2-typed-meal.png" alt="" loading="lazy" width="1082" height="1922">
+  </article>
+  <article class="tool">
+    <div class="tool-tag"><span class="hole" aria-hidden="true"></span>Goal</div>
+    <div>
+      <h2>Lose weight, keep it or gain</h2>
+      <ul class="facts"><li>Your weight as a trend, not a daily number</li><li>Daily budget from height, age, activity and goal weight</li><li>The budget adapts: Bissl compares what you eat with your weight trend</li><li>Goals for protein and fiber</li><li>On track? – weight, strength and protein at a glance</li></ul>
+    </div>
+    <img class="shot" src="../screenshots/en/5-progress.png" alt="" loading="lazy" width="1082" height="1922">
+  </article>
+  <article class="tool">
+    <div class="tool-tag"><span class="hole" aria-hidden="true"></span>Training</div>
+    <div>
+      <h2>Write down your workout</h2>
+      <ul class="facts"><li>Just write what you did: "bench press 60 kg 3x8", "running 5 km 30 min"</li><li>Bissl picks out exercises, weights and sets by itself – no forms</li><li>Progress per exercise – see where you're getting stronger</li></ul>
+    </div>
+    <img class="shot" src="../screenshots/en/3-training.png" alt="" loading="lazy" width="1082" height="1922">
+  </article>
+  <article class="tool">
+    <div class="tool-tag"><span class="hole" aria-hidden="true"></span>Recovery</div>
+    <div>
+      <h2>Load per muscle group</h2>
+      <ul class="facts"><li>The muscle map shows what's fresh and what still needs rest</li><li>What to train next, so no muscle group falls behind</li><li>Tick off supplements like creatine, with a reminder at the time you choose</li></ul>
+    </div>
+    <img class="shot" src="../screenshots/en/4-muscle-load.png" alt="" loading="lazy" width="1082" height="1922">
+  </article>
+  <article class="tool tool-small">
+    <div class="tool-tag"><span class="hole" aria-hidden="true"></span>Data</div>
+    <div>
+      <h2>Your data belongs to you</h2>
+      <ul class="facts"><li>No account, no server, no tracking</li><li>Works offline too</li><li>Export and import as a file, to move to a new phone</li><li>Completely free – no ads, no subscription, no in-app purchases · English and German</li></ul>
+    </div>
+    
+  </article>
+  </section>
+  <section class="support">
+    <h2>Like Bissl?</h2>
+    <p>Bissl stays free and without ads. If it helps you, you can support its development.</p>
+    <a class="button" href="https://ko-fi.com/drifterduck">Support on Ko-fi</a>
+  </section>
 </main>
-<footer>
-  <a href="../en/imprint/">Imprint</a> · <a href="../en/privacy/">Privacy</a> ·
-  <a href="../en/terms/">Terms</a> · <a href="../en/products/">Product list</a> ·
-  <a href="https://ko-fi.com/drifterduck">Support</a>
-   · <a href="mailto:drifterduck@yepmail.net">drifterduck@yepmail.net</a>
+<footer class="footer">
+  <span>© 2026 <a href="https://drifterduck.de">drifterduck</a></span>
+  <a href="../en/imprint/">Imprint</a>
+  <a href="../en/privacy/">Privacy</a>
+  <a href="../en/terms/">Terms</a>
+  <a href="../en/products/">Product list</a>
+  <a href="mailto:drifterduck@yepmail.net">drifterduck@yepmail.net</a>
 </footer>
 </body>
 </html>
